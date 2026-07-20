@@ -2,7 +2,6 @@ package com.ttknpdev.understandjwth2databasehelloworld.entities;
 
 import jakarta.persistence.*;
 
-
 @Entity
 @Table(name = "users")
 public class User {

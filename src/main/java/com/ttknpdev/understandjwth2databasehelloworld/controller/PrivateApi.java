@@ -8,46 +8,53 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping(value = "/ttknpdev")
+@RequestMapping(value = "/api")
 public class PrivateApi {
     private BookDao bookDao;
     private final String BOOK_PROGRAMING_API = "/book-store/programing/";
+
     @Autowired
     public PrivateApi(BookDao bookDao) {
         this.bookDao = bookDao;
     }
+
     @GetMapping(value = "/test")
     private ResponseEntity<?> test() {
         return ResponseEntity
                 .status(HttpStatus.ACCEPTED)
                 .body("hello world!!");
     }
-    @GetMapping(value = BOOK_PROGRAMING_API+"reads")
+
+    @GetMapping(value = BOOK_PROGRAMING_API + "reads")
     private ResponseEntity<?> programingBooks() {
         return ResponseEntity
                 .status(HttpStatus.OK)
                 .body(bookDao.reads());
     }
-    @GetMapping(value = BOOK_PROGRAMING_API+"read/{bid}")
+
+    @GetMapping(value = BOOK_PROGRAMING_API + "read/{bid}")
     private ResponseEntity<?> programingBook(@PathVariable String bid) {
         return ResponseEntity
                 .status(HttpStatus.OK)
                 .body(bookDao.read(bid));
     }
-    @PostMapping(value = BOOK_PROGRAMING_API+"create")
+
+    @PostMapping(value = BOOK_PROGRAMING_API + "create")
     private ResponseEntity<?> programingBook(@RequestBody Book book) {
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(bookDao.create(book));
     }
-    @PutMapping(value = BOOK_PROGRAMING_API+"update/{bid}")
+
+    @PutMapping(value = BOOK_PROGRAMING_API + "update/{bid}")
     private ResponseEntity<?> programingBookUpdate(@RequestBody Book book,
-                                             @PathVariable String bid) {
+                                                   @PathVariable String bid) {
         return ResponseEntity
                 .status(HttpStatus.ACCEPTED)
-                .body(bookDao.update(book,bid));
+                .body(bookDao.update(book, bid));
     }
-    @DeleteMapping(value = BOOK_PROGRAMING_API+"delete/{bid}")
+
+    @DeleteMapping(value = BOOK_PROGRAMING_API + "delete/{bid}")
     private ResponseEntity<?> programingBookDelete(@PathVariable String bid) {
         return ResponseEntity
                 .status(HttpStatus.OK)

@@ -6,7 +6,6 @@ import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
-
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
@@ -16,7 +15,8 @@ public class JwtTokenUtil {
     private final long JWT_TOKEN_VALIDITY = 60 * 60 * 1000; // 1 hour
     @Value("${JWT.SECRET}")
     private String secret;
-    private Logging logging;
+    private final Logging logging;
+
     public JwtTokenUtil() {
         logging = new Logging(this.getClass());
     }
@@ -78,6 +78,7 @@ public class JwtTokenUtil {
                 userDetails.getUsername()
         );
     }
+
     private String doGenerateToken(Map<String, Object> claims, String subject) {
        /*
            Here, the doGenerateToken() method creates a JSON Web Token

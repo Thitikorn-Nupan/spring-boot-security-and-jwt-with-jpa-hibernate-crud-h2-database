@@ -12,35 +12,41 @@ import java.util.Optional;
 
 @Service
 public class BookDao {
-    private BookRepository bookRepository;
+    private final BookRepository bookRepository;
+
     @Autowired
     public BookDao(BookRepository bookRepository) {
         this.bookRepository = bookRepository;
     }
+
     public List<Book> reads() {
         return (List<Book>) bookRepository.findAll();
     }
+
     public Optional<Book> read(String bid) {
         return bookRepository.findById(bid);
     }
-    public Book create (Book book) {
+
+    public Book create(Book book) {
         return bookRepository.save(book);
     }
-    public Map<String,Book> update(Book book , String bid){
-        Map<String,Book> response = new HashMap<>();
-        return bookRepository.findById(bid).map(oldBook ->  {
+
+    public Map<String, Book> update(Book book, String bid) {
+        Map<String, Book> response = new HashMap<>();
+        return bookRepository.findById(bid).map(oldBook -> {
             oldBook.setTitle(book.getTitle());
             oldBook.setPrice(book.getPrice());
             bookRepository.save(oldBook);
-            response.put("updated",oldBook);
+            response.put("updated", oldBook);
             return response;
         }).orElseThrow(RuntimeException::new);
     }
-    public Map<String,Boolean> delete(String bid) {
-        Map<String,Boolean> response = new HashMap<>();
+
+    public Map<String, Boolean> delete(String bid) {
+        Map<String, Boolean> response = new HashMap<>();
         return bookRepository.findById(bid).map(book -> {
             bookRepository.deleteById(bid);
-            response.put("deleted",true);
+            response.put("deleted", true);
             return response;
         }).orElseThrow(RuntimeException::new);
     }

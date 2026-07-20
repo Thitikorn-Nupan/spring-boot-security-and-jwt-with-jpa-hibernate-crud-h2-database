@@ -3,7 +3,6 @@ package com.ttknpdev.understandjwth2databasehelloworld.configuration;
 import com.ttknpdev.understandjwth2databasehelloworld.configuration.jwt.JwtAuthenticationEntryPoint;
 import com.ttknpdev.understandjwth2databasehelloworld.configuration.jwt.JwtRequestFilter;
 import com.ttknpdev.understandjwth2databasehelloworld.configuration.jwt.JwtTokenUtil;
-
 import com.ttknpdev.understandjwth2databasehelloworld.service.JwtUserDetailsService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -26,11 +25,12 @@ public class BeansConfiguration {
     public JwtTokenUtil jwtTokenUtil() {
         return new JwtTokenUtil();
     }
-    @Bean(name = "detailsService")
-    // use @Bean instead @Service
+
+    @Bean(name = "detailsService") // use @Bean instead @Service
     public JwtUserDetailsService jwtUserDetailsService() {
         return new JwtUserDetailsService();
     }
+
     @Bean(name = "bcryptEncoder")
     public PasswordEncoder getBcryptEncoder() {
         return new BCryptPasswordEncoder();

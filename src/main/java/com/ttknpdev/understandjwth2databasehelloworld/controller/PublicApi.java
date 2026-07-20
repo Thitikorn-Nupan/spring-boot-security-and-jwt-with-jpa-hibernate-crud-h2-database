@@ -24,16 +24,17 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping(value = "/jwt")
 public class PublicApi {
-    private AuthenticationManager authenticationManager;
-    private JwtTokenUtil jwtTokenUtil;
-    private JwtUserDetailsService userDetailsService;
-    private UserDao userDao;
-    private Logging logging;
+    private final AuthenticationManager authenticationManager;
+    private final JwtTokenUtil jwtTokenUtil;
+    private final JwtUserDetailsService userDetailsService;
+    private final UserDao userDao;
+    private final Logging logging;
+
     @Autowired
     public PublicApi(AuthenticationManager authenticationManager,
-                               @Qualifier("tokenUtil") JwtTokenUtil jwtTokenUtil,
-                               @Qualifier("detailsService") JwtUserDetailsService userDetailsService,
-                               UserDao userDao) {
+                     @Qualifier("tokenUtil") JwtTokenUtil jwtTokenUtil,
+                     @Qualifier("detailsService") JwtUserDetailsService userDetailsService,
+                     UserDao userDao) {
         this.authenticationManager = authenticationManager;
         this.jwtTokenUtil = jwtTokenUtil;
         this.userDetailsService = userDetailsService;
@@ -42,12 +43,12 @@ public class PublicApi {
     }
 
     // method for request token and check username has alive
-    @PostMapping(value = "/")
+    @PostMapping(value = "/login")
     public ResponseEntity<?> createAuthenticationToken(@RequestBody JwtRequest jwtRequest) throws Exception {
 
         logging.logBack.info("http://localhost:8080/jwt/ is accessed (Public API)");
 
-        authenticate( jwtRequest.getUsername() , jwtRequest.getPassword() );
+        authenticate(jwtRequest.getUsername(), jwtRequest.getPassword());
 
         final UserDetails USER_DETAILS = userDetailsService.loadUserByUsername(jwtRequest.getUsername()); // retrieve the user from database
 
@@ -65,22 +66,16 @@ public class PublicApi {
                 .status(HttpStatus.CREATED)
                 .body(userDao.create(user));
     }
+
     private void authenticate(String username, String password) throws Exception {
-
         try {
-
             UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken = new UsernamePasswordAuthenticationToken(username, password);
             authenticationManager.authenticate(usernamePasswordAuthenticationToken);
-
         } catch (DisabledException e) {
-
             throw new Exception("User disabled", e.getCause());
-
         } catch (BadCredentialsException e) {
             /* If username and password is not correct it will find this exception */
-
             throw new Exception("Invalid credentials", e.getCause());
-
         }
     }
 }

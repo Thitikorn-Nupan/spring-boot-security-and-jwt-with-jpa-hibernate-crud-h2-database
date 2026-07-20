@@ -17,7 +17,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
-/*
+/**
     It's my config
     but, I don't need to specify it
     because I will call it
@@ -26,10 +26,10 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @Configuration
 // @EnableWebSecurity
 public class SecurityConfiguration {
-    private JwtAuthenticationEntryPoint jwtAuthenticationEntryPoint;
-    private PasswordEncoder passwordEncoder;
-    private JwtRequestFilter jwtRequestFilter;
-    private JwtUserDetailsService jwtUserDetailsService;
+    private final JwtAuthenticationEntryPoint jwtAuthenticationEntryPoint;
+    private final PasswordEncoder passwordEncoder;
+    private final JwtRequestFilter jwtRequestFilter;
+    private final JwtUserDetailsService jwtUserDetailsService;
     @Autowired
     public SecurityConfiguration(
                                @Qualifier("entryPoint") JwtAuthenticationEntryPoint jwtAuthenticationEntryPoint,
@@ -68,10 +68,10 @@ public class SecurityConfiguration {
                                     (don't forget to change h2-console default path)
                                 */
                                 .requestMatchers("/console/**").permitAll()
-                                .requestMatchers("/jwt/**").permitAll()
+                                .requestMatchers("/jwt/login","/jwt/create").permitAll()
                                 // it will authenticate this particular request who has Role like below it can access
-                                .requestMatchers(HttpMethod.GET,"/ttknpdev/test").hasRole("NORMAL")
-                                .requestMatchers(HttpMethod.GET,"/ttknpdev/book-store/**").hasRole("USER")
+                                .requestMatchers(HttpMethod.GET,"/api/test").hasRole("NORMAL")
+                                .requestMatchers(HttpMethod.GET,"/api/book-store/**").hasRole("USER")
                                 // and all other requests need to be authenticated
                                 .anyRequest()
                                 .authenticated()
